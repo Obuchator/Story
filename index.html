@@ -1,528 +1,804 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Тест: уровень навыка сторителлинга</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Тест на определение уровня сторителлинга</title>
+<style>
+  :root {
+    --primary: #6C5CE7;
+    --primary-dark: #5A4BD1;
+    --accent: #00B894;
+    --bg: #F5F6FA;
+    --card: #FFFFFF;
+    --text: #2D3436;
+    --muted: #636E72;
+    --border: #E1E4EA;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
 
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            background: linear-gradient(145deg, #f3f4f6 0%, #e9eef3 100%);
-            min-height: 100vh;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        /* карточка теста */
-        .test-container {
-            max-width: 700px;
-            width: 100%;
-            margin: 20px auto;
-            background: white;
-            border-radius: 48px;
-            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
-            transition: all 0.2s ease;
-        }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
 
-        /* шапка */
-        .test-header {
-            background: #1e2c3a;
-            color: white;
-            padding: 28px 24px;
-            text-align: center;
-        }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 120px;
+  }
 
-        .test-header h1 {
-            font-size: 1.9rem;
-            letter-spacing: -0.3px;
-            margin-bottom: 8px;
-        }
+  header.hero {
+    text-align: center;
+    padding: 24px 12px 20px;
+  }
 
-        .test-header p {
-            font-size: 0.95rem;
-            opacity: 0.85;
-        }
+  header.hero h1 {
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    margin: 0 0 8px;
+    color: var(--primary-dark);
+    line-height: 1.25;
+  }
 
-        .progress-area {
-            background: #eef2f7;
-            padding: 12px 24px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #1e466e;
-            border-bottom: 1px solid #dce5ec;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+  header.hero p {
+    color: var(--muted);
+    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    margin: 0;
+    padding: 0 8px;
+  }
 
-        /* основная зона вопроса */
-        .question-area {
-            padding: 32px 28px;
-        }
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(245, 246, 250, 0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    margin: -16px -16px 16px;
+    border-bottom: 1px solid var(--border);
+  }
 
-        .question-text {
-            font-size: 1.55rem;
-            font-weight: 600;
-            line-height: 1.3;
-            margin-bottom: 28px;
-            color: #0a1c2f;
-        }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
 
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-bottom: 36px;
-        }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.35s ease;
+  }
 
-        .option {
-            background: #f8fafd;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 28px;
-            padding: 14px 20px;
-            transition: all 0.2s;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #1f2e45;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+  .progress-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: right;
+    margin-top: 6px;
+  }
 
-        .option:hover {
-            background: #eef3fc;
-            border-color: #9bb7d4;
-        }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
 
-        input[type="radio"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #2c6e9e;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
+  .q-number {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
 
-        .option span {
-            line-height: 1.4;
-        }
+  .q-text {
+    font-size: clamp(1rem, 4vw, 1.1rem);
+    font-weight: 600;
+    margin: 0 0 14px;
+    line-height: 1.4;
+  }
 
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 10px;
-        }
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-        button {
-            background: #1e466e;
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 60px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            flex: 1;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-        }
+  .answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.1s;
+    user-select: none;
+    font-size: clamp(0.9rem, 3.6vw, 0.98rem);
+    line-height: 1.45;
+  }
 
-        button:hover {
-            background: #0f2f4f;
-            transform: scale(0.97);
-        }
+  .answer:hover { border-color: #C7C1F5; }
 
-        button:active {
-            background: #09233b;
-        }
+  .answer:active { transform: scale(0.99); }
 
-        .reset-btn {
-            background: #6c757d;
-        }
+  .answer input { display: none; }
 
-        .reset-btn:hover {
-            background: #49535c;
-        }
+  .answer .bullet {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: #fff;
+  }
 
-        /* результат */
-        .result-area {
-            background: #fefbf5;
-            border-top: 2px solid #ffe3b5;
-            padding: 28px;
-            margin-top: 10px;
-        }
+  .answer .bullet::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.2s;
+  }
 
-        .result-card {
-            background: white;
-            border-radius: 32px;
-            padding: 24px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-        }
+  .answer.selected {
+    border-color: var(--primary);
+    background: #F3F1FF;
+  }
 
-        .result-level {
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 3px solid #ffcd7e;
-            display: inline-block;
-        }
+  .answer.selected .bullet {
+    border-color: var(--primary);
+  }
 
-        .feedback-details {
-            margin-top: 24px;
-        }
+  .answer.selected .bullet::after {
+    background: var(--primary);
+  }
 
-        .feedback-item {
-            background: #f9f9fc;
-            border-left: 6px solid #2c6e9e;
-            margin-bottom: 16px;
-            padding: 14px 18px;
-            border-radius: 20px;
-        }
+  /* Блок результата */
+  .result {
+    display: none;
+  }
 
-        .feedback-question {
-            font-weight: 700;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: #003057;
-        }
+  .result.show { display: block; }
 
-        .feedback-text {
-            font-size: 0.92rem;
-            color: #2d3e50;
-            line-height: 1.4;
-        }
+  .score-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(108, 92, 231, 0.35);
+    margin-bottom: 20px;
+  }
 
-        .score-badge {
-            font-size: 1.2rem;
-            background: #eef2ff;
-            padding: 10px 18px;
-            border-radius: 40px;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
+  .score-card .score {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0 0 6px;
+  }
 
-        hr {
-            margin: 20px 0;
-            border: 0;
-            height: 1px;
-            background: #e2e8f0;
-        }
+  .score-card .score-label {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-bottom: 14px;
+  }
 
-        @media (max-width: 550px) {
-            .question-area {
-                padding: 24px 20px;
-            }
-            .question-text {
-                font-size: 1.35rem;
-            }
-            .option {
-                padding: 12px 16px;
-            }
-            .test-header h1 {
-                font-size: 1.6rem;
-            }
-        }
-    </style>
+  .score-card .level {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+    margin-bottom: 12px;
+  }
+
+  .score-card .level-desc {
+    font-size: clamp(0.85rem, 3.5vw, 0.95rem);
+    opacity: 0.95;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .section-title {
+    font-size: clamp(1rem, 4.5vw, 1.15rem);
+    font-weight: 700;
+    margin: 24px 0 12px;
+    color: var(--primary-dark);
+  }
+
+  .rec {
+    background: #EFFBF6;
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: clamp(0.88rem, 3.6vw, 0.96rem);
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+
+  /* Обратная связь по каждому вопросу */
+  .fb-item {
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--primary);
+  }
+
+  .fb-item.correct { border-left-color: var(--accent); }
+  .fb-item.low { border-left-color: #E17055; }
+
+  .fb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .fb-q {
+    font-weight: 600;
+    font-size: clamp(0.88rem, 3.6vw, 0.95rem);
+    flex: 1 1 200px;
+  }
+
+  .fb-points {
+    font-size: 0.78rem;
+    background: #F3F1FF;
+    color: var(--primary-dark);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .fb-text {
+    font-size: clamp(0.85rem, 3.4vw, 0.92rem);
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .fb-you {
+    font-size: clamp(0.82rem, 3.3vw, 0.88rem);
+    color: var(--primary-dark);
+    margin: 6px 0 0;
+    font-style: italic;
+  }
+
+  /* Кнопки */
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: clamp(0.98rem, 4vw, 1.05rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, opacity 0.2s;
+    font-family: inherit;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+  }
+
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  .btn-primary:disabled {
+    background: #C7C1F5;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary);
+    margin-top: 10px;
+  }
+
+  .btn-secondary:hover { background: #F3F1FF; }
+
+  .sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    z-index: 30;
+  }
+
+  .sticky-cta .inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .hidden { display: none !important; }
+
+  footer.note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 20px 12px 8px;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 640px) {
+    .container { padding: 24px; padding-bottom: 130px; }
+    .card { padding: 26px 24px; }
+    .answer { padding: 14px 16px; }
+  }
+
+  @media (max-width: 360px) {
+    .container { padding: 12px; }
+    .card { padding: 16px 14px; }
+  }
+</style>
 </head>
 <body>
-<div class="test-container" id="app">
-    <div class="test-header">
-        <h1>📖 Сторителлинг-тест</h1>
-        <p>Определи свой уровень до тренинга</p>
-    </div>
-    <div class="progress-area" id="progressBar">
-        Вопрос <span id="currentQNumber">1</span> из <span id="totalQ">10</span>
+
+<div class="container">
+
+  <header class="hero">
+    <h1>🎯 Тест на определение уровня сторителлинга</h1>
+    <p>Ответьте на 10 вопросов честно. В конце вы получите уровень, рекомендации и обратную связь по каждому ответу.</p>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">Отвечено: 0 из 10</div>
+  </div>
+
+  <!-- Форма с вопросами -->
+  <form id="quizForm">
+    <div id="questionsContainer"></div>
+  </form>
+
+  <!-- Результаты -->
+  <section class="result" id="resultSection" aria-live="polite">
+    <div class="score-card">
+      <div class="score" id="scoreValue">0</div>
+      <div class="score-label">из 40 возможных баллов</div>
+      <div class="level" id="levelLabel">—</div>
+      <p class="level-desc" id="levelDesc"></p>
     </div>
 
-    <div id="quizMainContent">
-        <!-- динамическая область: вопрос или результат -->
-    </div>
+    <div class="section-title">📌 Рекомендации для вас</div>
+    <div class="rec" id="recommendation"></div>
+
+    <div class="section-title">🔍 Обратная связь по каждому ответу</div>
+    <div id="feedbackList"></div>
+
+    <button type="button" class="btn btn-secondary" id="restartBtn">Пройти заново</button>
+  </section>
+
+  <footer class="note">
+    Ваши ответы не передаются на сервер — весь подсчёт происходит в браузере.
+  </footer>
+
+</div>
+
+<!-- Плавающая кнопка "Узнать результат" -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="inner">
+    <button type="button" class="btn btn-primary" id="submitBtn" disabled>
+      Узнать результат
+    </button>
+  </div>
 </div>
 
 <script>
-    // ----- ВОПРОСЫ И ОБРАТНАЯ СВЯЗЬ (после теста) -----
-    const questions = [
-        { text: "Вы хотите донести до команды новую стратегию отдела. Что вы сделаете в первую очередь?",
-          options: [
-              "А) Составлю список ключевых фактов и показателей, затем пройдусь по пунктам.",
-              "Б) Начну с реального примера (кейса), который показывает проблему, а затем представлю стратегию как решение.",
-              "В) Сразу покажу слайд с целями и сроками, кратко прокомментирую.",
-              "Г) Расскажу длинную предысторию компании, чтобы создать контекст."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — показывает понимание сути сторителлинга: проблема → решение через историю. ❌ А и В — сухие данные без эмоций. ❌ Г — перегруженность фоном без структуры."
-        },
-        { text: "Что для вас важнее всего, когда вы рассказываете историю коллегам или клиентам?",
-          options: [
-              "А) Чтобы история была правдивой на 100% (без преувеличений).",
-              "Б) Чтобы она вызывала эмоции и запоминалась.",
-              "В) Чтобы слушатели точно поняли главную мысль и что им делать дальше.",
-              "Г) Чтобы история была короткой."
-          ],
-          correct: "В",
-          feedback: "✅ В — цель сторителлинга не развлечение, а передача смысла и действия. Эмоции и правдивость — средства, а не самоцель. ❌ А — хорошо, но без ясного вывода история бесполезна. ❌ Б — можно увлечь, но не донести идею. ❌ Г — краткость важна, но не главное."
-        },
-        { text: "Вы готовите презентацию для инвесторов. Какую структуру вы выберете?",
-          options: [
-              "А) Вступление → цифры → графики → заключение.",
-              "Б) Герой (клиент) с проблемой → препятствие → наше решение → результат → вывод для инвесторов.",
-              "В) Наша компания → наши продукты → наши достижения → просьба о финансировании.",
-              "Г) Интригующий вопрос → пауза → ответ → детали."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — классическая драматургическая структура (завязка, конфликт, развязка) в бизнес-контексте. ❌ А и В — информационно, но не вовлекает. ❌ Г — эффектно, но рискованно без четкой логики."
-        },
-        { text: "В середине вашей истории слушатели начинают отвлекаться на телефоны. Вероятнее всего, проблема в том, что:",
-          options: [
-              "А) Они не уважают рассказчика.",
-              "Б) Не хватает конфликта или неожиданного поворота.",
-              "В) История слишком длинная.",
-              "Г) Вы используете мало цифр и фактов."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — сторителлинг держится на напряжении и вопросах «а что дальше?». Спад внимания — сигнал отсутствия драматургии. ❌ А — редко бывает причиной. ❌ В — длина вторична при сильном сюжете. ❌ Г — цифры не удержат внимание без эмоций."
-        },
-        { text: "Какую роль, по вашему мнению, играет конфликт в деловом сторителлинге?",
-          options: [
-              "А) Конфликт нужен только в художественных рассказах, в бизнесе он неуместен.",
-              "Б) Конфликт — это проблема, которую решает герой (клиент, компания), именно он создаёт интерес.",
-              "В) Конфликт — это спор между людьми, его лучше избегать.",
-              "Г) Конфликт нужен для развлечения аудитории в конце презентации."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — верное понимание: конфликт = проблема = двигатель сюжета. Без него история плоская. ❌ А и В — типичные ошибки начинающих. ❌ Г — снижает ценность инструмента."
-        },
-        { text: "Вы рассказываете историю успеха клиента. Что должно быть в самом начале?",
-          options: [
-              "А) Имя, должность, компания клиента.",
-              "Б) Эмоциональное состояние клиента до решения проблемы (боль, страх, неудобство).",
-              "В) Цифры: сколько денег потерял клиент.",
-              "Г) Наша благодарность клиенту."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — чтобы слушатель сопереживал, нужно сразу показать «точку боли». Это создаёт связь. ❌ А и В — сухие факты без эмоционального входа. ❌ Г — нарушает логику: сначала проблема, потом решение."
-        },
-        { text: "Какой финал истории самый сильный с точки зрения сторителлинга?",
-          options: [
-              "А) «И тогда мы поняли, что нужно работать по-новому. Вот что мы сделали… (список действий)».",
-              "Б) «…и с тех пор компания выросла в 3 раза. Конец».",
-              "В) Герой изменился (научился, преодолел страх), и мир вокруг тоже изменился — с чётким призывом к слушателю.",
-              "Г) Неожиданный твист, который опровергает всё сказанное ранее."
-          ],
-          correct: "В",
-          feedback: "✅ В — сильный финал показывает трансформацию и переводит историю в действие для слушателя. ❌ А и Б — слабые, констатирующие финалы. ❌ Г — эффектно, но разрушает доверие и смысл."
-        },
-        { text: "Вам нужно убедить руководство выделить бюджет на проект. Вы:",
-          options: [
-              "А) Приводите три железных аргумента и подкрепляете их ROI.",
-              "Б) Рассказываете историю: представьте, что мы ничего не делаем → через год происходит кризис → вот как наш проект это предотвращает.",
-              "В) Показываете, что конкуренты уже это сделали.",
-              "Г) Делаете красивую презентацию с картинками."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — приём «история будущего» (анти-сценарий) — мощный инструмент сторителлинга. Создаёт образ последствий бездействия. ❌ А — аргументы нужны, но без истории они хуже запоминаются. ❌ В и Г — слабее вовлекают."
-        },
-        { text: "Что такое «золотая горка» (golden thread) в сторителлинге?",
-          options: [
-              "А) Очень дорогой факт, ради которого стоит всё рассказать.",
-              "Б) Одна ключевая идея, проходящая через всю историю и связывающая начало, середину и конец.",
-              "В) Яркая метафора в конце выступления.",
-              "Г) Перечисление достижений компании."
-          ],
-          correct: "Б",
-          feedback: "✅ Б — правильное определение. Без единой нити история распадается на отдельные куски. ❌ А, В, Г — искажают понятие."
-        },
-        { text: "Какой критерий показывает, что ваш сторителлинг сработал?",
-          options: [
-              "А) Все слушатели улыбались и аплодировали.",
-              "Б) Никто не задал уточняющих вопросов.",
-              "В) Слушатели могут пересказать историю другим и называют конкретное действие, которое они предпримут.",
-              "Г) Вы уложились в отведённое время."
-          ],
-          correct: "В",
-          feedback: "✅ В — главный показатель: история передаётся дальше и побуждает к действию. ❌ А — эмоции важны, но недостаточны. ❌ Б — может означать равнодушие. ❌ Г — технический, а не содержательный критерий."
-        }
-    ];
+/* ============================
+   ДАННЫЕ ТЕСТА
+   ============================ */
+const QUESTIONS = [
+  {
+    q: "Как вы обычно начинаете рассказ или презентацию?",
+    answers: [
+      { text: "Сразу перехожу к делу: факты, цифры, повестка.", points: 1,
+        fb: "Вы ориентированы на содержание, но теряете эмоциональный контакт. Сторителлинг начинается с крючка." },
+      { text: "Представляюсь и объявляю тему.", points: 2,
+        fb: "Формальный старт. Это безопасно, но не запоминается." },
+      { text: "Начинаю с вопроса к аудитории или короткой истории, связанной с темой.", points: 3,
+        fb: "Хороший уровень: вы понимаете силу вопроса и истории как входа в тему." },
+      { text: "Создаю интригу или описываю яркую сцену, чтобы захватить внимание с первых секунд.", points: 4,
+        fb: "Отличный уровень: вы умеете управлять вниманием аудитории с первой секунды." }
+    ]
+  },
+  {
+    q: "Есть ли в ваших историях герой и его цель?",
+    answers: [
+      { text: "Я не задумываюсь об этом, просто рассказываю.", points: 1,
+        fb: "Без героя и цели история превращается в отчёт. Это точка роста." },
+      { text: "Иногда упоминаю людей, но без чёткой цели.", points: 2,
+        fb: "Есть зачатки структуры, но не хватает драматургии." },
+      { text: "Да, обычно есть персонаж и то, к чему он стремится.", points: 3,
+        fb: "Вы владеете базовой структурой истории." },
+      { text: "Да, и я сознательно показываю развитие героя и его трансформацию.", points: 4,
+        fb: "Вы понимаете, что история — это путь героя, и умеете его выстраивать." }
+    ]
+  },
+  {
+    q: "Как вы работаете с конфликтом или препятствием в истории?",
+    answers: [
+      { text: "Стараюсь избегать конфликтов, говорю только о позитивном.", points: 1,
+        fb: "Без конфликта нет истории. Аудитория не вовлекается." },
+      { text: "Упоминаю проблему, но быстро перехожу к решению.", points: 2,
+        fb: "Вы боитесь «задержаться» в проблеме, но именно там рождается интерес." },
+      { text: "Показываю препятствие и то, как оно преодолевается.", points: 3,
+        fb: "Хорошо: вы понимаете роль препятствия." },
+      { text: "Выстраиваю напряжение: усложняю ситуацию, показываю ставки и моменты выбора.", points: 4,
+        fb: "Сильный уровень: вы умеете держать аудиторию в напряжении." }
+    ]
+  },
+  {
+    q: "Используете ли вы детали и sensory-описания (что видели, слышали, чувствовали)?",
+    answers: [
+      { text: "Нет, говорю обобщённо.", points: 1,
+        fb: "Абстракции не запоминаются. Мозг любит конкретику." },
+      { text: "Иногда добавляю пару деталей.", points: 2,
+        fb: "Есть потенциал, но детали пока случайны." },
+      { text: "Да, стараюсь включать конкретные детали.", points: 3,
+        fb: "Вы понимаете силу деталей." },
+      { text: "Да, и делаю это осознанно, чтобы погрузить слушателя в сцену.", points: 4,
+        fb: "Вы создаёте «кино» в голове слушателя — это высокий уровень." }
+    ]
+  },
+  {
+    q: "Как вы выстраиваете структуру истории?",
+    answers: [
+      { text: "Говорю потоком, как получится.", points: 1,
+        fb: "Поток сознания утомляет. Структура — каркас истории." },
+      { text: "Есть начало и конец, но середина «плавает».", points: 2,
+        fb: "Базовая структура есть, но её нужно укрепить." },
+      { text: "Использую понятную структуру: завязка — развитие — кульминация — развязка.", points: 3,
+        fb: "Вы владеете классической структурой." },
+      { text: "Сознательно управляю ритмом, паузами и поворотами, подчиняя структуру цели.", points: 4,
+        fb: "Вы управляете структурой как инструментом воздействия." }
+    ]
+  },
+  {
+    q: "Как вы завершаете историю?",
+    answers: [
+      { text: "Просто замолкаю, когда всё сказал.", points: 1,
+        fb: "Финал без смысла оставляет историю «висеть в воздухе»." },
+      { text: "Говорю: «Вот такая история» или «Спасибо».", points: 2,
+        fb: "Формальное завершение не закрепляет message." },
+      { text: "Делаю вывод или мораль.", points: 3,
+        fb: "Вы умеете делать вывод — это хорошо." },
+      { text: "Связываю историю с темой выступления и даю аудитории ясный призыв или инсайт.", points: 4,
+        fb: "Сильный финал: история работает на вашу цель." }
+    ]
+  },
+  {
+    q: "Учитываете ли вы аудиторию при выборе истории?",
+    answers: [
+      { text: "Рассказываю то, что интересно мне.", points: 1,
+        fb: "История для себя, а не для аудитории, не работает." },
+      { text: "Стараюсь выбирать нейтральные истории.", points: 2,
+        fb: "Нейтральность безопасна, но не вовлекает." },
+      { text: "Думаю о том, что будет близко и понятно слушателям.", points: 3,
+        fb: "Вы ориентируетесь на слушателя — это важно." },
+      { text: "Адаптирую историю под ценности, опыт и контекст конкретной аудитории.", points: 4,
+        fb: "Высокий уровень эмпатии и адаптации." }
+    ]
+  },
+  {
+    q: "Как вы относитесь к паузам и темпу речи во время рассказа?",
+    answers: [
+      { text: "Не задумываюсь, говорю как обычно.", points: 1,
+        fb: "Монотонность убивает даже хорошую историю." },
+      { text: "Иногда делаю паузы, но неосознанно.", points: 2,
+        fb: "Есть естественность, но не хватает управления." },
+      { text: "Сознательно использую паузы для акцентов.", points: 3,
+        fb: "Вы понимаете силу паузы." },
+      { text: "Управляю темпом, паузами и интонацией как инструментами драматургии.", points: 4,
+        fb: "Вы владеете голосом как инструментом — это признак мастера." }
+    ]
+  },
+  {
+    q: "Используете ли вы метафоры, аналогии или визуальные образы?",
+    answers: [
+      { text: "Практически нет.", points: 1,
+        fb: "Без образов сложные идеи не запоминаются." },
+      { text: "Редко, если приходит в голову.", points: 2,
+        fb: "Спонтанные метафоры — хорошо, но нужна система." },
+      { text: "Да, иногда применяю для объяснения сложного.", points: 3,
+        fb: "Вы умеете упрощать через образы." },
+      { text: "Да, и делаю это системно, подбирая образы под аудиторию.", points: 4,
+        fb: "Высокий уровень: метафоры — ваш рабочий инструмент." }
+    ]
+  },
+  {
+    q: "Как вы собираете и используете обратную связь после рассказа?",
+    answers: [
+      { text: "Не собираю.", points: 1,
+        fb: "Без обратной связи рост невозможен." },
+      { text: "Спрашиваю «понравилось ли?».", points: 2,
+        fb: "Оценка «нравится» не даёт развития." },
+      { text: "Уточняю, что запомнилось и было ли понятно.", points: 3,
+        fb: "Вы собираете полезные данные." },
+      { text: "Анализирую реакцию, задаю вопросы о влиянии истории и корректирую подход.", points: 4,
+        fb: "Вы системно развиваетесь как сторителлер." }
+    ]
+  }
+];
 
-    // ----- состояние -----
-    let currentIndex = 0;          // 0-based
-    let userAnswers = new Array(questions.length).fill(null);
-    let testCompleted = false;
+const LEVELS = [
+  {
+    min: 10, max: 16,
+    name: "Начальный уровень",
+    desc: "Сторителлинг пока не осознанный инструмент. Есть потенциал, но не хватает структуры, деталей и работы с аудиторией.",
+    rec: "Сфокусируйтесь на базовой структуре истории: завязка — конфликт — развязка. Найдите реальную историю из своей практики и разложите её по этой схеме. На практикуме обратите внимание на блоки «Герой и цель» и «Конфликт»."
+  },
+  {
+    min: 17, max: 24,
+    name: "Базовый уровень",
+    desc: "Вы понимаете основы и иногда используете истории. Не хватает системности, драматургии и осознанного управления вниманием.",
+    rec: "Тренируйтесь добавлять конкретные детали (что видели, слышали, чувствовали) и усиливать конфликт. Пробуйте завершать каждую историю ясным выводом, связанным с вашей темой."
+  },
+  {
+    min: 25, max: 32,
+    name: "Продвинутый уровень",
+    desc: "Вы уверенно владеете структурой и вовлекаете аудиторию. Точки роста: работа с конфликтом, темпом и адаптация под контекст.",
+    rec: "Работайте над управлением темпом, паузами и интонацией. Учитесь адаптировать одну и ту же историю под разную аудиторию. На практикуме обратите внимание на блоки «Драматургия» и «Работа с голосом»."
+  },
+  {
+    min: 33, max: 40,
+    name: "Экспертный уровень",
+    desc: "Вы мастерски управляете историей как инструментом влияния. Ваша задача — шлифовать нюансы и делиться опытом с другими.",
+    rec: "Сфокусируйтесь на импровизации, работе с неожиданными поворотами и системном сборе обратной связи. На практикуме подключитесь к разбору кейсов коллег — ваш опыт будет ценен группе."
+  }
+];
 
-    const totalQuestions = questions.length;
-    const appContainer = document.getElementById("quizMainContent");
-    const progressSpan = document.getElementById("currentQNumber");
-    const totalSpan = document.getElementById("totalQ");
-    totalSpan.innerText = totalQuestions;
+/* ============================
+   СОСТОЯНИЕ
+   ============================ */
+const state = {
+  answers: new Array(QUESTIONS.length).fill(null)
+};
 
-    // Вспомогательные функции
-    function saveAnswer(questionIdx, selectedLetter) {
-        userAnswers[questionIdx] = selectedLetter;
+/* ============================
+   РЕНДЕР ВОПРОСОВ
+   ============================ */
+const questionsContainer = document.getElementById('questionsContainer');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const submitBtn = document.getElementById('submitBtn');
+const stickyCta = document.getElementById('stickyCta');
+const resultSection = document.getElementById('resultSection');
+const progressWrap = document.getElementById('progressWrap');
+
+function renderQuestions() {
+  questionsContainer.innerHTML = '';
+  QUESTIONS.forEach((item, qIndex) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.qIndex = qIndex;
+
+    const num = document.createElement('span');
+    num.className = 'q-number';
+    num.textContent = `Вопрос ${qIndex + 1} из ${QUESTIONS.length}`;
+
+    const qText = document.createElement('p');
+    qText.className = 'q-text';
+    qText.textContent = item.q;
+
+    const answersWrap = document.createElement('div');
+    answersWrap.className = 'answers';
+
+    item.answers.forEach((ans, aIndex) => {
+      const label = document.createElement('label');
+      label.className = 'answer';
+      label.dataset.qIndex = qIndex;
+      label.dataset.aIndex = aIndex;
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `q${qIndex}`;
+      input.value = aIndex;
+
+      const bullet = document.createElement('span');
+      bullet.className = 'bullet';
+
+      const txt = document.createElement('span');
+      txt.className = 'answer-text';
+      txt.textContent = ans.text;
+
+      label.appendChild(input);
+      label.appendChild(bullet);
+      label.appendChild(txt);
+
+      label.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectAnswer(qIndex, aIndex);
+      });
+
+      answersWrap.appendChild(label);
+    });
+
+    card.appendChild(num);
+    card.appendChild(qText);
+    card.appendChild(answersWrap);
+    questionsContainer.appendChild(card);
+  });
+}
+
+function selectAnswer(qIndex, aIndex) {
+  state.answers[qIndex] = aIndex;
+
+  const card = questionsContainer.querySelector(`[data-q-index="${qIndex}"]`);
+  card.querySelectorAll('.answer').forEach((el, i) => {
+    el.classList.toggle('selected', i === aIndex);
+  });
+
+  updateProgress();
+
+  // Автопрокрутка к следующему вопросу на мобильных
+  if (window.innerWidth < 640 && qIndex < QUESTIONS.length - 1) {
+    const nextCard = questionsContainer.querySelector(`[data-q-index="${qIndex + 1}"]`);
+    if (nextCard) {
+      setTimeout(() => {
+        nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
     }
+  }
+}
 
-    // рендер текущего вопроса
-    function renderQuestion() {
-        if (testCompleted) return;
-        const q = questions[currentIndex];
-        const selectedVal = userAnswers[currentIndex] || "";
-        const optionsHtml = q.options.map((opt, idx) => {
-            const letter = String.fromCharCode(65 + idx); // A, B, C, D
-            const isChecked = (selectedVal === letter);
-            return `
-                <label class="option">
-                    <input type="radio" name="question" value="${letter}" ${isChecked ? "checked" : ""}>
-                    <span>${opt}</span>
-                </label>
-            `;
-        }).join('');
+function updateProgress() {
+  const answered = state.answers.filter(a => a !== null).length;
+  const total = QUESTIONS.length;
+  const percent = (answered / total) * 100;
 
-        const html = `
-            <div class="question-area">
-                <div class="question-text">${currentIndex+1}. ${q.text}</div>
-                <div class="options" id="optionsContainer">
-                    ${optionsHtml}
-                </div>
-                <div class="nav-buttons">
-                    <button id="prevBtn" ${currentIndex === 0 ? 'disabled style="opacity:0.5;"' : ''}>◀ Назад</button>
-                    <button id="nextBtn">${currentIndex === totalQuestions-1 ? 'Завершить' : 'Далее ▶'}</button>
-                </div>
-            </div>
-        `;
-        appContainer.innerHTML = html;
+  progressFill.style.width = percent + '%';
+  progressText.textContent = `Отвечено: ${answered} из ${total}`;
 
-        // Добавляем слушатели на радио-кнопки
-        const radioButtons = document.querySelectorAll('input[name="question"]');
-        radioButtons.forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                const selectedLetter = e.target.value;
-                saveAnswer(currentIndex, selectedLetter);
-            });
-        });
+  submitBtn.disabled = answered < total;
+  submitBtn.textContent = answered < total
+    ? `Ответьте ещё на ${total - answered}`
+    : 'Узнать результат';
+}
 
-        // Кнопки навигации
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        if (prevBtn) prevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; renderQuestion(); updateProgress(); } };
-        nextBtn.onclick = () => {
-            // Проверим, выбран ли ответ на текущем вопросе
-            if (!userAnswers[currentIndex]) {
-                alert("Пожалуйста, выберите вариант ответа, прежде чем продолжить.");
-                return;
-            }
-            if (currentIndex === totalQuestions-1) {
-                // Завершаем тест и показываем результат с обратной связью
-                finishTest();
-            } else {
-                currentIndex++;
-                renderQuestion();
-                updateProgress();
-            }
-        };
-        updateProgress();
+/* ============================
+   ПОДСЧЁТ И ВЫВОД РЕЗУЛЬТАТА
+   ============================ */
+function calculateScore() {
+  let total = 0;
+  state.answers.forEach((aIndex, qIndex) => {
+    if (aIndex !== null) {
+      total += QUESTIONS[qIndex].answers[aIndex].points;
     }
+  });
+  return total;
+}
 
-    function updateProgress() {
-        if (!testCompleted) {
-            progressSpan.innerText = currentIndex + 1;
-        }
-    }
+function getLevel(score) {
+  return LEVELS.find(l => score >= l.min && score <= l.max) || LEVELS[0];
+}
 
-    function finishTest() {
-        // Проверяем, что на все вопросы даны ответы
-        const allAnswered = userAnswers.every(ans => ans !== null);
-        if (!allAnswered) {
-            alert("Вы ответили не на все вопросы. Пожалуйста, вернитесь и ответьте на каждый.");
-            // найти первый неотвеченный
-            const firstMissing = userAnswers.findIndex(ans => ans === null);
-            if (firstMissing !== -1) {
-                currentIndex = firstMissing;
-                renderQuestion();
-                updateProgress();
-            }
-            return;
-        }
-        testCompleted = true;
-        
-        // Подсчёт баллов и определение уровня
-        let correctCount = 0;
-        const detailedFeedbacks = [];
-        for (let i = 0; i < questions.length; i++) {
-            const userChoice = userAnswers[i];
-            const correctChoice = questions[i].correct;
-            const isCorrect = (userChoice === correctChoice);
-            if (isCorrect) correctCount++;
-            detailedFeedbacks.push({
-                questionNum: i+1,
-                questionText: questions[i].text,
-                userAnswer: userChoice,
-                correctAnswer: correctChoice,
-                isCorrect: isCorrect,
-                feedback: questions[i].feedback
-            });
-        }
+function renderFeedback() {
+  const list = document.getElementById('feedbackList');
+  list.innerHTML = '';
 
-        let levelText = "";
-        if (correctCount >= 8) levelText = "🔥 Продвинутый уровень — вы мастер сторителлинга!";
-        else if (correctCount >= 5) levelText = "📘 Средний уровень — хорошая база, но есть зоны роста.";
-        else levelText = "🌱 Базовый уровень — тренинг даст вам мощные структуры.";
+  state.answers.forEach((aIndex, qIndex) => {
+    const ans = QUESTIONS[qIndex].answers[aIndex];
+    const item = document.createElement('div');
+    item.className = 'fb-item' + (ans.points >= 3 ? ' correct' : ans.points === 1 ? ' low' : '');
 
-        // формируем итоговый HTML с обратной связью по каждому вопросу
-        let feedbackItemsHtml = "";
-        for (let fb of detailedFeedbacks) {
-            const statusIcon = fb.isCorrect ? "✅" : "❌";
-            feedbackItemsHtml += `
-                <div class="feedback-item">
-                    <div class="feedback-question">${statusIcon} Вопрос ${fb.questionNum}: ${fb.questionText.substring(0, 100)}${fb.questionText.length > 100 ? '…' : ''}</div>
-                    <div class="feedback-text"><strong>Ваш ответ:</strong> ${fb.userAnswer} &nbsp;|&nbsp; <strong>Правильный:</strong> ${fb.correctAnswer}</div>
-                    <div class="feedback-text" style="margin-top: 8px;">📌 ${fb.feedback}</div>
-                </div>
-            `;
-        }
+    const head = document.createElement('div');
+    head.className = 'fb-head';
 
-        const resultHtml = `
-            <div class="result-area">
-                <div class="result-card">
-                    <div class="result-level">${levelText}</div>
-                    <div class="score-badge">🎯 Правильных ответов: ${correctCount} из ${totalQuestions}</div>
-                    <p style="margin-bottom: 16px;"><strong>Обратная связь по каждому вопросу:</strong> (чтобы увидеть детали после теста)</p>
-                    <div class="feedback-details">
-                        ${feedbackItemsHtml}
-                    </div>
-                    <hr />
-                    <button class="reset-btn" id="resetTestBtn">🔄 Пройти тест заново</button>
-                </div>
-            </div>
-        `;
-        appContainer.innerHTML = resultHtml;
-        document.getElementById("resetTestBtn")?.addEventListener("click", () => {
-            // сброс
-            userAnswers.fill(null);
-            currentIndex = 0;
-            testCompleted = false;
-            renderQuestion();
-            updateProgress();
-        });
-        // обновить прогресс-бар в шапке
-        progressSpan.innerText = totalQuestions;
-    }
+    const q = document.createElement('div');
+    q.className = 'fb-q';
+    q.textContent = `${qIndex + 1}. ${QUESTIONS[qIndex].q}`;
 
-    // инициализация
-    function init() {
-        renderQuestion();
-    }
-    init();
+    const pts = document.createElement('span');
+    pts.className = 'fb-points';
+    pts.textContent = `${ans.points} / 4`;
+
+    head.appendChild(q);
+    head.appendChild(pts);
+
+    const fb = document.createElement('p');
+    fb.className = 'fb-text';
+    fb.textContent = ans.fb;
+
+    const you = document.createElement('p');
+    you.className = 'fb-you';
+    you.textContent = `Ваш ответ: «${ans.text}»`;
+
+    item.appendChild(head);
+    item.appendChild(you);
+    item.appendChild(fb);
+    list.appendChild(item);
+  });
+}
+
+function showResult() {
+  const score = calculateScore();
+  const level = getLevel(score);
+
+  document.getElementById('scoreValue').textContent = score;
+  document.getElementById('levelLabel').textContent = level.name;
+  document.getElementById('levelDesc').textContent = level.desc;
+  document.getElementById('recommendation').textContent = level.rec;
+
+  renderFeedback();
+
+  // Прячем прогресс и форму, показываем результат
+  progressWrap.classList.add('hidden');
+  document.getElementById('quizForm').classList.add('hidden');
+  stickyCta.classList.add('hidden');
+  resultSection.classList.add('show');
+
+  // Скролл к результату
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  state.answers.fill(null);
+  resultSection.classList.remove('show');
+  progressWrap.classList.remove('hidden');
+  document.getElementById('quizForm').classList.remove('hidden');
+  stickyCta.classList.remove('hidden');
+
+  renderQuestions();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================ */
+renderQuestions();
+updateProgress();
+
+submitBtn.addEventListener('click', () => {
+  if (state.answers.includes(null)) return;
+  showResult();
+});
+
+document.getElementById('restartBtn').addEventListener('click', restart);
 </script>
 </body>
 </html>
